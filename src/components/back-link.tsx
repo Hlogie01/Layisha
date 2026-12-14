@@ -12,6 +12,7 @@ const PARENTS: [prefix: string, href: string, label: string][] = [
   ["/dashboard/drivers", "/dashboard", "Dispatch"],
   ["/dashboard/customers", "/dashboard", "Dispatch"],
   ["/dashboard/activity", "/dashboard", "Dispatch"],
+  ["/dashboard/vehicles", "/dashboard", "Dispatch"],
 ];
 
 const base =
