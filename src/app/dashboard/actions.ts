@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { userMessage } from "@/lib/errors";
 import { requireLogistics } from "@/lib/dal";
+import { setFlash } from "@/lib/flash";
 import { allow, TOO_MANY } from "@/lib/rate-limit";
 import { createAdminClient, POD_BUCKET } from "@/lib/supabase/admin";
 import { normaliseSaPhone } from "@/lib/phone";
@@ -167,6 +168,7 @@ export async function createOrder(_prev: FormState, formData: FormData): Promise
     refresh();
     return { ok: `Order ${reference} created. Add the next one.` };
   }
+  await setFlash(`Order ${reference} created`);
   redirect(`/dashboard?date=${d.delivery_date}`);
 }
 

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Card } from "@/components/ui";
+import { MapPin, MapPinOff, Users } from "lucide-react";
+import { ListSkeleton } from "@/components/skeletons";
+import { Badge, Card, EmptyState, PageHeader } from "@/components/ui";
 import { requireLogistics } from "@/lib/dal";
 import { formatSaPhone } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/server";
@@ -30,7 +32,14 @@ async function CustomerList() {
   const customers = (data ?? []) as CustomerRow[];
 
   if (customers.length === 0) {
-    return <p className="text-sm text-kerb">Customers appear here once you create orders.</p>;
+    return (
+      <EmptyState
+        className="border-none"
+        icon={<Users className="h-6 w-6" />}
+        title="No customers yet"
+        description="Customers appear here automatically when you create orders for them."
+      />
+    );
   }
 
   return (
@@ -48,10 +57,16 @@ async function CustomerList() {
                 </p>
               ) : null}
               {!removed ? (
-                <p className="text-xs text-kerb">
-                  {c.location_confirmed_at ? "Location confirmed" : "No confirmed location"}
+                <p className="mt-1">
+                  {c.location_confirmed_at ? (
+                    <Badge tone="success" icon={<MapPin className="h-3 w-3" aria-hidden="true" />}>Location confirmed</Badge>
+                  ) : (
+                    <Badge tone="amber" icon={<MapPinOff className="h-3 w-3" aria-hidden="true" />}>No confirmed location</Badge>
+                  )}
                 </p>
-              ) : null}
+              ) : (
+                <Badge tone="muted">Details removed</Badge>
+              )}
             </div>
             {role === "owner" && !removed ? (
               <ForgetCustomerButton customerId={c.id} name={c.name} />
@@ -65,17 +80,13 @@ async function CustomerList() {
 
 export default function CustomersPage() {
   return (
-    <div className="space-y-4">
-      <div>
-        <h1 className="text-2xl font-bold">Customers</h1>
-        <p className="text-sm text-kerb">
-          If a customer asks you to delete their information (their right under POPIA), use
-          &quot;Remove personal details&quot;. Their orders stay for your records, without their
-          name, number, location or delivery photos.
-        </p>
-      </div>
+    <div>
+      <PageHeader
+        title="Customers"
+        description="Everyone you've delivered to. If a customer asks you to delete their information (their right under POPIA), use Remove personal details. Their orders stay for your records."
+      />
       <Card>
-        <Suspense fallback={<p className="text-sm text-kerb">Loading customers…</p>}>
+        <Suspense fallback={<ListSkeleton rows={6} />}>
           <CustomerList />
         </Suspense>
       </Card>

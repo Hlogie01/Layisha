@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { setFlash } from "@/lib/flash";
 import { allow, clientIp, TOO_MANY } from "@/lib/rate-limit";
 import { createClient } from "@/lib/supabase/server";
 
@@ -41,6 +42,7 @@ export async function signIn(_prev: AuthState, formData: FormData): Promise<Auth
     return { error: "Email or password is incorrect." };
   }
 
+  await setFlash("Welcome back");
   redirect("/dashboard");
 }
 

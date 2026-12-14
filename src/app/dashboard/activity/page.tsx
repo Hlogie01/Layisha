@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Card } from "@/components/ui";
+import { History } from "lucide-react";
+import { ListSkeleton } from "@/components/skeletons";
+import { Card, EmptyState, PageHeader } from "@/components/ui";
 import { requireLogistics } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
 
@@ -61,7 +63,16 @@ async function ActivityList() {
   const driverNames = new Map((drivers ?? []).map((d) => [d.id as string, d.name as string]));
   const entries = (data ?? []) as Entry[];
 
-  if (entries.length === 0) return <p className="text-sm text-kerb">No activity yet.</p>;
+  if (entries.length === 0) {
+    return (
+      <EmptyState
+        className="border-none"
+        icon={<History className="h-6 w-6" />}
+        title="No activity yet"
+        description="Important changes like new orders, PIN locks and driver links will be recorded here."
+      />
+    );
+  }
 
   const fmt = new Intl.DateTimeFormat("en-ZA", {
     day: "numeric",
@@ -97,15 +108,13 @@ async function ActivityList() {
 
 export default function ActivityPage() {
   return (
-    <div className="space-y-4">
-      <div>
-        <h1 className="text-2xl font-bold">Activity</h1>
-        <p className="text-sm text-kerb">
-          A permanent record of important changes. Entries can&apos;t be edited or deleted.
-        </p>
-      </div>
+    <div>
+      <PageHeader
+        title="Activity"
+        description="A permanent record of important changes. Entries can't be edited or deleted."
+      />
       <Card>
-        <Suspense fallback={<p className="text-sm text-kerb">Loading…</p>}>
+        <Suspense fallback={<ListSkeleton rows={6} />}>
           <ActivityList />
         </Suspense>
       </Card>

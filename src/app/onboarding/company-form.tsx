@@ -103,8 +103,8 @@ export function CompanyForm() {
           ) : null}
 
           <FormMessage message={state.error} />
-          <Button type="submit" className="w-full" disabled={pending}>
-            {pending ? "Setting up…" : "Continue"}
+          <Button type="submit" className="w-full" size="lg" loading={pending} loadingText="Setting up…">
+            Continue
           </Button>
         </>
       ) : null}

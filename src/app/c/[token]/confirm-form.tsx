@@ -74,8 +74,16 @@ export function ConfirmForm({
         <p className="text-sm font-medium text-ink">
           1. Stand where the driver should deliver, then tap the button.
         </p>
-        <Button type="button" onClick={locate} disabled={locating} className="w-full" variant={pin ? "secondary" : "primary"}>
-          {locating ? "Finding you…" : pin ? "Update my location" : "Share my location"}
+        <Button
+          type="button"
+          onClick={locate}
+          loading={locating}
+          loadingText="Finding you…"
+          size="lg"
+          className="w-full"
+          variant={pin ? "secondary" : "primary"}
+        >
+          {pin ? "Update my location" : "Share my location"}
         </Button>
         {pin ? (
           <div className="rounded-lg bg-depot-soft px-3 py-2 text-sm text-depot-dark">
@@ -113,8 +121,8 @@ export function ConfirmForm({
 
       <FormMessage message={state.status === "error" ? state.message : undefined} />
 
-      <Button type="submit" className="w-full" disabled={!pin || pending}>
-        {pending ? "Saving…" : "Confirm my location"}
+      <Button type="submit" size="lg" className="w-full" disabled={!pin} loading={pending} loadingText="Saving…">
+        Confirm my location
       </Button>
     </form>
   );

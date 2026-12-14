@@ -5,6 +5,7 @@ import { z } from "zod";
 import { userMessage } from "@/lib/errors";
 import { getMembership, homeFor, requireUser } from "@/lib/dal";
 import { normaliseSaPhone } from "@/lib/phone";
+import { setFlash } from "@/lib/flash";
 import { createClient } from "@/lib/supabase/server";
 import { VEHICLE_TYPES } from "@/lib/types";
 
@@ -79,5 +80,10 @@ export async function createCompany(
     if (profileError) return { error: userMessage(profileError, "Could not save your vehicle details. Please try again.") };
   }
 
+  await setFlash(
+    isLogistics
+      ? "Welcome to Layisha! Start by adding your drivers."
+      : "Welcome to Layisha! You're on the vehicle marketplace list.",
+  );
   redirect(isLogistics ? "/dashboard" : "/vendor");
 }

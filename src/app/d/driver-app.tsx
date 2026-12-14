@@ -16,6 +16,7 @@ import {
   type Run,
   type Stop,
 } from "./offline";
+import { toast } from "sonner";
 import { DriverChat, useDriverChat } from "./driver-chat";
 import { UnreadBadge } from "@/components/chat-bits";
 
@@ -551,6 +552,7 @@ function OutcomeForm({
     const { result, error: sendError } = await sendOne(item);
     if (result === "sent") {
       setSaving(false);
+      toast.success(delivered ? `${stop.reference} delivered` : `${stop.reference} saved as not delivered`);
       return onSaved();
     }
     if (result === "rejected") {
@@ -564,6 +566,7 @@ function OutcomeForm({
     // Offline (or link problem): keep it on the phone and upload later.
     await enqueue(item);
     setSaving(false);
+    toast("Saved on your phone. It will upload when you have signal.");
     onSaved();
   }
 
@@ -663,8 +666,8 @@ function OutcomeForm({
 
         <FormMessage message={error} />
 
-        <Button onClick={save} disabled={saving} className="w-full py-4 text-base">
-          {saving ? "Saving…" : delivered ? "Save delivery" : "Save"}
+        <Button onClick={save} loading={saving} loadingText="Saving…" className="w-full py-4 text-base">
+          {delivered ? "Save delivery" : "Save"}
         </Button>
         <p className="text-center text-xs text-kerb">
           No signal? It&apos;s saved on your phone and uploads automatically later.

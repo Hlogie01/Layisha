@@ -6,6 +6,7 @@ import { Button, cx, FormMessage, Select, Textarea } from "@/components/ui";
 import { formatChatTime, MAX_MESSAGE_LENGTH, mergeMessages, type ChatMessage } from "@/lib/chat";
 import { listenForPings, type LiveStatus } from "@/lib/realtime";
 import type { ChatSummary } from "../../api/dispatch/chat/summary/route";
+import { toast } from "sonner";
 import { broadcastChat, markThreadRead, sendChatMessage } from "./actions";
 
 export interface OrderOption {
@@ -145,6 +146,7 @@ export function ChatScreen({
         [id]: (t[id] ?? []).map((m) => (m.id === msg.id ? { ...m, pending: false, failed: result.error } : m)),
       }));
       setError(result.error);
+      toast.error("Message not sent. Tap retry.");
       return;
     }
     void loadThread(id);
@@ -320,6 +322,7 @@ function BroadcastBox({ onSent }: { onSent: () => void }) {
         setPending(false);
         if (!result.ok) return setState({ error: result.error });
         setState({ ok: `Sent to ${result.count} driver${result.count === 1 ? "" : "s"}.` });
+        toast.success(`Broadcast sent to ${result.count} driver${result.count === 1 ? "" : "s"}`);
         setText("");
         window.setTimeout(onSent, 1200);
       }}
@@ -336,8 +339,8 @@ function BroadcastBox({ onSent }: { onSent: () => void }) {
       />
       <FormMessage message={state.error} />
       {state.ok ? <p className="text-sm font-semibold text-depot-dark">{state.ok}</p> : null}
-      <Button type="submit" disabled={pending || !text.trim()}>
-        {pending ? "Sending…" : "Send to all drivers"}
+      <Button type="submit" disabled={!text.trim()} loading={pending} loadingText="Sending…">
+        Send to all drivers
       </Button>
     </form>
   );
