@@ -132,16 +132,31 @@ export default function Home() {
     <main className="flex flex-1 flex-col">
       {/* Hero ------------------------------------------------------------ */}
       <section className="relative overflow-hidden bg-ink text-chalk">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-100"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+            maskImage: "radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%)",
+            WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-[38%] h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-hivis/15 blur-[120px]"
+        />
         <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-5">
           <Logo inverted />
-          <nav className="hidden items-center gap-1 text-sm font-semibold md:flex" aria-label="Sections">
+          <nav className="hidden items-center gap-1 rounded-2xl border border-white/10 bg-white/[0.03] p-1 text-sm font-semibold backdrop-blur md:flex" aria-label="Sections">
             {[
               ["#features", "Features"],
               ["#how-it-works", "How it works"],
               ["#pricing", "Pricing"],
               ["#faq", "FAQ"],
             ].map(([href, label]) => (
-              <a key={href} href={href} className="rounded-xl px-3 py-2 text-chalk/80 hover:bg-ink-2 hover:text-chalk">
+              <a key={href} href={href} className="rounded-xl px-3.5 py-2 text-chalk/75 transition hover:bg-white/10 hover:text-chalk">
                 {label}
               </a>
             ))}
@@ -156,39 +171,43 @@ export default function Home() {
           </div>
         </header>
 
-        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-20 pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:pt-16">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-ink-2 bg-ink-2/60 px-3 py-1 text-xs font-semibold text-chalk/80">
-              <span className="h-2 w-2 rounded-full bg-hivis" aria-hidden="true" />
-              Delivery management built for South Africa
-            </p>
-            <h1 className="mt-5 text-4xl font-bold leading-[1.03] sm:text-6xl">
-              Every drop, <span className="text-hivis">confirmed.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-chalk/80">
-              Run your deliveries in one place: orders, drivers, proof of delivery, cash and chat. Built for
-              South African roads, addresses and signal.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/login" className={buttonClasses("primary", "lg")}>
-                Get started free <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <a href="#how-it-works" className={buttonClasses("dark", "lg", "border border-ink-2")}>
-                See how it works
-              </a>
-            </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-chalk/70">
-              {["No app store for drivers", "Works offline", "Free to start"].map((t) => (
-                <li key={t} className="flex items-center gap-1.5">
-                  <Check className="h-4 w-4 text-hivis" aria-hidden="true" /> {t}
-                </li>
-              ))}
-            </ul>
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-12 text-center sm:pt-20">
+          <p className="enter mx-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-chalk/80 backdrop-blur">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inset-0 animate-ping rounded-full bg-hivis opacity-70" />
+              <span className="relative h-2 w-2 rounded-full bg-hivis" />
+            </span>
+            Delivery management built for South Africa
+          </p>
+          <h1
+            className="enter mx-auto mt-6 max-w-4xl font-display text-[44px] font-bold leading-[0.98] tracking-tight sm:text-7xl"
+            style={{ ["--d" as string]: "60ms" }}
+          >
+            Every drop, <span className="bg-gradient-to-r from-hivis to-[#FFD27A] bg-clip-text text-transparent">confirmed.</span>
+          </h1>
+          <p className="enter mx-auto mt-6 max-w-2xl text-lg text-chalk/75 sm:text-xl" style={{ ["--d" as string]: "120ms" }}>
+            Orders, drivers, live map, proof of delivery, cash and chat in one place. Built for South African roads,
+            addresses and signal.
+          </p>
+          <div className="enter mt-9 flex flex-wrap justify-center gap-3" style={{ ["--d" as string]: "180ms" }}>
+            <Link href="/login" className={buttonClasses("primary", "lg", "shadow-[0_10px_40px_-10px_#FFB020]")}>
+              Get started free <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <a href="#how-it-works" className={buttonClasses("dark", "lg", "border border-white/15 bg-white/5")}>
+              See how it works
+            </a>
           </div>
+          <ul className="enter mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-chalk/65" style={{ ["--d" as string]: "220ms" }}>
+            {["No app store for drivers", "Works offline", "Free to start"].map((t) => (
+              <li key={t} className="flex items-center gap-1.5">
+                <Check className="h-4 w-4 text-hivis" aria-hidden="true" /> {t}
+              </li>
+            ))}
+          </ul>
 
-          <HeroMockup />
+          <ProductPreview />
         </div>
-        <div aria-hidden="true" className="h-3 w-full bg-[repeating-linear-gradient(135deg,#FFB020_0_18px,#14181F_18px_36px)]" />
+        <div aria-hidden="true" className="relative z-10 h-3 w-full bg-[repeating-linear-gradient(135deg,#FFB020_0_18px,#14181F_18px_36px)]" />
       </section>
 
       {/* Built for SA ---------------------------------------------------- */}
@@ -241,7 +260,7 @@ export default function Home() {
           />
           <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {features.map(({ icon: Icon, title, body }) => (
-              <div key={title}>
+              <div key={title} className="lift rounded-2xl p-3 -m-3 hover:bg-chalk">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink text-hivis" aria-hidden="true">
                   <Icon className="h-5 w-5" />
                 </span>
@@ -462,57 +481,143 @@ function SectionHeading({
   );
 }
 
-/** Dashboard + phone illustration for the hero (built in HTML, no images). */
-function HeroMockup() {
+/** Browser-framed preview of the dispatch screen (built in HTML/SVG, no images). */
+function ProductPreview() {
+  const kpis: [string, string, string, string][] = [
+    ["Orders", "24", "+6 vs last week", "#14181F"],
+    ["Delivered", "18", "75%", "#1F7A6D"],
+    ["Failed", "1", "Follow up", "#C8372D"],
+    ["Cash to collect", "R6 450", "R4 100 in hand", "#FFB020"],
+  ];
+  const bars = [4, 6, 5, 7, 6, 8, 9];
   return (
-    <div className="relative mx-auto w-full max-w-md lg:max-w-none" aria-hidden="true">
-      <div className="rounded-[24px] border border-ink-2 bg-chalk p-4 text-ink shadow-2xl">
-        <div className="flex items-center justify-between">
-          <p className="font-display text-lg font-bold">Dispatch</p>
-          <span className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-kerb">Today</span>
+    <div className="enter relative mx-auto mt-16 max-w-5xl pb-16 text-left sm:pb-20" style={{ ["--d" as string]: "300ms" }} aria-hidden="true">
+      <div className="overflow-hidden rounded-[22px] border border-white/10 bg-ink-2 p-1.5 shadow-[0_40px_120px_-30px_rgb(0_0_0/0.8)]">
+        <div className="flex items-center gap-2 px-3 py-2">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+          <span className="mx-auto hidden rounded-lg bg-ink px-16 py-1 font-mono text-[11px] text-chalk/50 sm:block">layisha.co.za/dashboard</span>
         </div>
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          {[
-            ["Orders", "24"],
-            ["Delivered", "18"],
-            ["To collect", "R6 450"],
-          ].map(([l, v]) => (
-            <div key={l} className="rounded-xl border border-line bg-white p-2.5">
-              <p className="text-[11px] text-kerb">{l}</p>
-              <p className="font-display text-lg font-bold">{v}</p>
+        <div className="flex overflow-hidden rounded-[16px] bg-chalk text-ink">
+          <div className="hidden w-44 shrink-0 flex-col gap-1 bg-ink p-3 text-[12px] text-chalk/70 md:flex">
+            <div className="mb-3 flex items-center gap-2">
+              <LogoMark size={22} />
+              <span className="font-display text-sm font-bold text-chalk">Layisha</span>
             </div>
-          ))}
-        </div>
-        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
-          <div className="h-full w-3/4 rounded-full bg-depot" />
-        </div>
-        <div className="mt-3 space-y-2">
-          {[
-            { ref: "LY-00041", name: "Mama Joy’s Tavern", status: "Delivered", tone: "bg-depot text-white" },
-            { ref: "LY-00042", name: "Thandi’s Spaza", status: "Out for delivery", tone: "bg-ink text-chalk" },
-            { ref: "LY-00043", name: "Dlamini Hardware", status: "Confirmed", tone: "bg-hivis-soft text-hivis-ink" },
-          ].map((o) => (
-            <div key={o.ref} className="flex items-center justify-between rounded-xl border border-line bg-white px-3 py-2.5">
+            <span className="mb-2 rounded-lg bg-hivis py-1.5 text-center font-bold text-ink">+ New order</span>
+            {["Dispatch", "Chat", "Drivers", "Customers", "Activity"].map((l, i) => (
+              <span key={l} className={cx("rounded-lg px-2.5 py-1.5", i === 0 && "bg-white/10 font-semibold text-chalk")}>
+                {l}
+              </span>
+            ))}
+          </div>
+          <div className="min-w-0 flex-1 space-y-3 p-3 sm:p-4">
+            <div className="flex items-end justify-between">
               <div>
-                <p className="font-mono text-[10px] font-semibold text-kerb">{o.ref}</p>
-                <p className="text-sm font-semibold">{o.name}</p>
+                <p className="text-[10px] font-semibold text-kerb">Monday 14 December</p>
+                <p className="font-display text-base font-bold sm:text-xl">Good morning, Mokoena Gas</p>
               </div>
-              <span className={cx("rounded-full px-2 py-0.5 text-[11px] font-semibold", o.tone)}>{o.status}</span>
+              <span className="hidden rounded-lg bg-ink px-2.5 py-1 text-[10px] font-semibold text-chalk sm:block">Today</span>
             </div>
-          ))}
+            <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+              {kpis.map(([l, v, n, c]) => (
+                <div key={l} className="rounded-xl border border-line bg-white p-2.5">
+                  <div className="flex justify-between text-[10px]">
+                    <span className="font-semibold text-kerb">{l}</span>
+                    <span className="font-semibold" style={{ color: c === "#FFB020" ? "#7A4D00" : c }}>{n}</span>
+                  </div>
+                  <div className="mt-1.5 flex items-end justify-between">
+                    <span className="font-display text-lg font-bold">{v}</span>
+                    <span className="flex h-5 w-14 items-end gap-[2px]">
+                      {bars.map((b, i) => (
+                        <span key={i} className="flex-1 rounded-[2px]" style={{ height: `${b * 11}%`, background: c, opacity: i === 6 ? 1 : 0.3 }} />
+                      ))}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="grid gap-2 sm:grid-cols-[1fr_200px]">
+              <div className="relative h-44 overflow-hidden rounded-xl border border-line bg-[#efebe3] sm:h-56">
+                <svg viewBox="0 0 400 220" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
+                  <g stroke="#fff" strokeWidth="7" fill="none" strokeLinecap="round">
+                    <path d="M-10 170 C 80 150, 140 180, 210 130 S 330 70, 420 80" />
+                    <path d="M90 -10 C 110 70, 80 130, 140 180 S 170 230, 160 240" />
+                    <path d="M290 -10 C 280 60, 330 100, 320 150 S 360 210, 410 230" />
+                  </g>
+                  <g fill="none" strokeWidth="3" strokeDasharray="6 7" strokeLinecap="round">
+                    <path className="route-line" d="M120 150 C 160 140, 200 120, 240 105 S 300 80, 330 70" stroke="#FFB020" />
+                    <path className="route-line" d="M260 170 C 280 150, 300 140, 340 150" stroke="#1F7A6D" />
+                  </g>
+                  {[
+                    [240, 105, "#FFB020"],
+                    [330, 70, "#FFB020"],
+                    [340, 150, "#1F7A6D"],
+                    [70, 90, "#1F7A6D"],
+                    [190, 60, "#5B6270"],
+                  ].map(([x, y, c], i) => (
+                    <circle key={i} cx={x} cy={y} r="6" fill={c as string} stroke="#fff" strokeWidth="2.5" />
+                  ))}
+                  {[
+                    [120, 150, "S", "#FFB020"],
+                    [260, 170, "T", "#1F7A6D"],
+                  ].map(([x, y, l, c]) => (
+                    <g key={l as string} transform={`translate(${x} ${y})`}>
+                      <circle r="14" fill={c as string} opacity="0.3" className="driver-ping" style={{ transformOrigin: "center", transformBox: "fill-box" }} />
+                      <circle r="10" fill="#14181F" stroke={c as string} strokeWidth="3" />
+                      <text y="3.5" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fff">
+                        {l}
+                      </text>
+                    </g>
+                  ))}
+                </svg>
+                <span className="absolute left-2 top-2 rounded-full bg-ink/90 px-2.5 py-1 text-[10px] font-semibold text-chalk">
+                  <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-hivis" /> Live · 2 on the road
+                </span>
+              </div>
+              <div className="hidden rounded-xl border border-line bg-white p-3 sm:block">
+                <p className="text-xs font-bold">Drivers today</p>
+                {[
+                  ["Sipho", "On the road · just now", 5, 8, "#FFB020"],
+                  ["Thabo", "On the road · 3 min ago", 6, 7, "#1F7A6D"],
+                  ["Naledi", "Finished for the day", 7, 7, "#7C5CFF"],
+                ].map(([n, s, d, t, c]) => (
+                  <div key={n as string} className="mt-2.5 flex items-center gap-2">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-[11px] font-bold text-white" style={{ boxShadow: `inset 0 0 0 2.5px ${c}` }}>
+                      {(n as string)[0]}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[11px] font-semibold">{n}</span>
+                      <span className="block truncate text-[9px] text-kerb">{s}</span>
+                    </span>
+                    <span className="text-[10px] font-bold">
+                      {d}/{t}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="absolute -bottom-8 left-2 w-64 rounded-2xl border border-line bg-white p-3 text-ink shadow-xl sm:-left-10">
+      <div className="float-a absolute -left-3 top-36 hidden w-60 rounded-2xl border border-line bg-white p-3 text-ink shadow-2xl sm:block lg:-left-14">
         <div className="flex items-start gap-2.5">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-depot-soft text-depot">
-            <CircleCheck className="h-4 w-4" />
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-depot text-white">
+            <CircleCheck className="h-5 w-5" />
           </span>
           <div>
             <p className="text-sm font-semibold">LY-00041 delivered</p>
-            <p className="text-xs text-kerb">PIN checked · Photo · 14:32</p>
+            <p className="text-xs text-kerb">PIN checked · Photo · R450 cash</p>
           </div>
         </div>
+      </div>
+      <div className="float-b absolute -right-3 bottom-24 hidden w-64 rounded-2xl border border-line bg-white p-3 text-ink shadow-2xl sm:block lg:-right-12">
+        <p className="flex items-center gap-1.5 text-[11px] font-semibold text-kerb">
+          <MessageCircle className="h-3.5 w-3.5 text-depot" /> Sipho · LY-00042
+        </p>
+        <p className="mt-1.5 rounded-xl rounded-tl-sm bg-chalk px-3 py-2 text-sm">At the blue gate. Customer says 5 minutes 👍</p>
       </div>
     </div>
   );

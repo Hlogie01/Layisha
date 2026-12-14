@@ -18,18 +18,22 @@ export function AuthForm() {
 
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-2 rounded-lg bg-chalk p-1 text-sm font-semibold">
+      <div className="grid grid-cols-2 rounded-2xl border border-line bg-white p-1 text-sm font-semibold" role="tablist">
         <button
           type="button"
+          role="tab"
+          aria-selected={isLogin}
           onClick={() => setMode("login")}
-          className={isLogin ? "rounded-md bg-white py-2 shadow-sm" : "py-2 text-kerb"}
+          className={isLogin ? "rounded-xl bg-ink py-2.5 text-chalk shadow-sm transition" : "py-2.5 text-kerb transition hover:text-ink"}
         >
           Log in
         </button>
         <button
           type="button"
+          role="tab"
+          aria-selected={!isLogin}
           onClick={() => setMode("signup")}
-          className={!isLogin ? "rounded-md bg-white py-2 shadow-sm" : "py-2 text-kerb"}
+          className={!isLogin ? "rounded-xl bg-ink py-2.5 text-chalk shadow-sm transition" : "py-2.5 text-kerb transition hover:text-ink"}
         >
           Create account
         </button>
@@ -37,7 +41,7 @@ export function AuthForm() {
 
       <form action={isLogin ? loginAction : signupAction} className="space-y-4">
         <Field label="Email" htmlFor="email">
-          <Input id="email" name="email" type="email" autoComplete="email" required />
+          <Input id="email" name="email" type="email" autoComplete="email" placeholder="you@company.co.za" className="h-12 bg-white" required />
         </Field>
         <Field
           label="Password"
@@ -50,6 +54,7 @@ export function AuthForm() {
             type="password"
             autoComplete={isLogin ? "current-password" : "new-password"}
             minLength={8}
+            className="h-12 bg-white"
             required
           />
         </Field>
@@ -63,6 +68,9 @@ export function AuthForm() {
           {isLogin ? "Log in" : "Create account"}
         </Button>
       </form>
+      {!isLogin ? (
+        <p className="text-center text-xs text-kerb">Free while we&apos;re in early access. No card needed.</p>
+      ) : null}
     </div>
   );
 }

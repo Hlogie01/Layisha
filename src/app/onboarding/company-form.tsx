@@ -40,7 +40,7 @@ export function CompanyForm() {
           <label
             key={c.value}
             className={cx(
-              "flex cursor-pointer gap-3 rounded-lg border p-3 transition",
+              "lift flex cursor-pointer gap-3 rounded-2xl border bg-white p-4 transition",
               account === c.value
                 ? "border-ink bg-hivis-soft ring-2 ring-hivis"
                 : "border-line hover:bg-chalk",

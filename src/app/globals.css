@@ -53,3 +53,119 @@ html {
     scroll-behavior: auto;
   }
 }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes routeDash {
+  to { stroke-dashoffset: -28; }
+}
+
+@keyframes ping {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* Entrance animation for page sections; staggered with --d. */
+.enter {
+  animation: fadeUp 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -14px rgb(20 24 31 / 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Live map pieces (Leaflet) */
+.route-line {
+  animation: routeDash 1.4s linear infinite;
+}
+.driver-pin {
+  position: relative;
+  width: 34px;
+  height: 34px;
+}
+.driver-dot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #14181f;
+  border: 3px solid var(--c);
+  color: #fff;
+  font: 700 13px/1 var(--font-display);
+  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.5);
+}
+.driver-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--c);
+  animation: ping 1.8s ease-out infinite;
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #efebe3;
+}
+.leaflet-tooltip {
+  border-radius: 10px;
+  border: 1px solid #e3dfd6;
+  box-shadow: 0 8px 20px -10px rgb(0 0 0 / 0.35);
+  font-size: 12px;
+}
+.stop-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: #ffb020;
+  border: 3px solid #14181f;
+  box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.5);
+}
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 60; }
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-line, .driver-ping { animation: none !important; }
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-a { animation: floatY 6s ease-in-out infinite; }
+.float-b { animation: floatY 7s ease-in-out 1s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .float-a, .float-b { animation: none; }
+}
