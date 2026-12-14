@@ -1,29 +1,21 @@
 "use client";
 
-import { useTransition } from "react";
+import { Trash2 } from "lucide-react";
+import { ActionButton } from "@/components/action-button";
 import { forgetCustomer } from "../actions";
 
 export function ForgetCustomerButton({ customerId, name }: { customerId: string; name: string }) {
-  const [pending, startTransition] = useTransition();
   return (
-    <button
-      type="button"
-      disabled={pending}
-      onClick={() => {
-        if (
-          !confirm(
-            `Remove ${name}'s personal details? Their name, number, location and delivery photos will be deleted. This can't be undone.`,
-          )
-        ) {
-          return;
-        }
-        const fd = new FormData();
-        fd.set("customer_id", customerId);
-        startTransition(() => forgetCustomer(fd));
-      }}
-      className="text-sm font-medium text-signal hover:underline disabled:opacity-60"
+    <ActionButton
+      action={forgetCustomer}
+      fields={{ customer_id: customerId }}
+      variant="danger"
+      confirmText={`Remove ${name}'s personal details? Their name, number, location and delivery photos will be deleted. This can't be undone.`}
+      success={`${name}'s personal details removed`}
+      error="Couldn't remove the details. Only the account owner can do this."
+      pendingText="Removing…"
     >
-      {pending ? "Removing…" : "Remove personal details"}
-    </button>
+      <Trash2 className="h-4 w-4" aria-hidden="true" /> Remove personal details
+    </ActionButton>
   );
 }

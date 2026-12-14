@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Card } from "@/components/ui";
+import { FormSkeleton } from "@/components/skeletons";
+import { Card, PageHeader } from "@/components/ui";
 import { requireLogistics } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
 import type { Driver } from "@/lib/types";
@@ -27,13 +28,16 @@ async function NewOrder() {
 
 export default function NewOrderPage() {
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
-      <h1 className="text-2xl font-bold">New order</h1>
-      <Card>
-        <Suspense fallback={<p className="text-sm text-kerb">Loading…</p>}>
+    <div className="mx-auto max-w-2xl">
+      <PageHeader
+        title="New order"
+        description="Add the customer's WhatsApp number so they can confirm their location and get their PIN."
+      />
+      <Suspense fallback={<FormSkeleton fields={6} />}>
+        <Card>
           <NewOrder />
-        </Suspense>
-      </Card>
+        </Card>
+      </Suspense>
     </div>
   );
 }

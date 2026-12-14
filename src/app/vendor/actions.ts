@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { userMessage } from "@/lib/errors";
 import { requireVendorAccess } from "@/lib/dal";
+import { setFlash } from "@/lib/flash";
 import { createClient } from "@/lib/supabase/server";
 import { VEHICLE_TYPES } from "@/lib/types";
 
@@ -75,6 +76,7 @@ export async function enableLogistics() {
   if (role !== "owner") throw new Error("Only the account owner can switch this on.");
   const supabase = await createClient();
   const { error } = await supabase.rpc("enable_company_role", { cid: company.id, p_role: "logistics" });
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(userMessage(error, "Could not switch on delivery tools"));
+  await setFlash("Delivery tools switched on");
   redirect("/dashboard");
 }

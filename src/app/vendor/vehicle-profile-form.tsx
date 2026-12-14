@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { Button, Field, FormMessage, Input } from "@/components/ui";
 import { VEHICLE_TYPES } from "@/lib/types";
+import { useActionToast } from "@/components/use-action-toast";
 import type { VendorState } from "./actions";
 
 export function VehicleProfileForm({
@@ -15,6 +16,7 @@ export function VehicleProfileForm({
   defaults?: { vehicle_types: string[]; fleet_size: number | null; service_area: string | null };
 }) {
   const [state, action, pending] = useActionState<VendorState, FormData>(serverAction, {});
+  useActionToast(state);
 
   return (
     <form action={action} className="space-y-4">
@@ -51,13 +53,8 @@ export function VehicleProfileForm({
         </Field>
       </div>
       <FormMessage message={state.error} />
-      {state.ok ? (
-        <p role="status" className="rounded-lg bg-depot-soft px-3 py-2 text-sm text-depot-dark">
-          {state.ok}
-        </p>
-      ) : null}
-      <Button type="submit" disabled={pending}>
-        {pending ? "Saving…" : submitLabel}
+      <Button type="submit" loading={pending} loadingText="Saving…">
+        {submitLabel}
       </Button>
     </form>
   );

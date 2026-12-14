@@ -59,8 +59,8 @@ export function AuthForm() {
           <p className="rounded-lg bg-depot-soft px-3 py-2 text-sm text-depot-dark">{state.info}</p>
         ) : null}
 
-        <Button type="submit" className="w-full" disabled={pending}>
-          {pending ? "Please wait…" : isLogin ? "Log in" : "Create account"}
+        <Button type="submit" size="lg" className="w-full" loading={pending} loadingText={isLogin ? "Logging in…" : "Creating account…"}>
+          {isLogin ? "Log in" : "Create account"}
         </Button>
       </form>
     </div>

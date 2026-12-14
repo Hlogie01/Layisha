@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Banknote, CircleCheck, CircleX, Inbox, Package, Plus, Truck } from "lucide-react";
+import { DispatchSkeleton } from "@/components/skeletons";
+import { buttonClasses, EmptyState, PageHeader, StatTile } from "@/components/ui";
 import { requireLogistics } from "@/lib/dal";
 import { formatRand } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/server";
@@ -120,71 +123,84 @@ async function Board({ searchParams }: { searchParams: PageProps<"/dashboard">["
     })),
   ];
 
+  const done = delivered.length + failed.length;
+  const progress = orders.length ? Math.round((done / orders.length) * 100) : 0;
+
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold">Dispatch</h1>
-          <p className="text-sm text-kerb">Orders for the selected day, grouped by driver.</p>
-        </div>
-        <DatePicker value={date} />
-      </div>
+      <PageHeader
+        title="Dispatch"
+        description="Today's orders grouped by driver. Assign, track and confirm every drop."
+        actions={
+          <>
+            <DatePicker value={date} />
+            <Link href="/dashboard/orders/new" className={buttonClasses("primary", "md")}>
+              <Plus className="h-4 w-4" aria-hidden="true" /> New order
+            </Link>
+          </>
+        }
+      />
 
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {[
-          { label: "Orders", value: String(orders.length) },
-          { label: "Delivered", value: String(delivered.length) },
-          { label: "Failed", value: String(failed.length) },
-          { label: "To collect", value: formatRand(toCollect) },
-        ].map((s) => (
-          <div key={s.label} className="rounded-xl border border-line bg-white p-4">
-            <dt className="text-xs font-medium text-kerb">{s.label}</dt>
-            <dd className="mt-1 text-xl font-bold">{s.value}</dd>
-          </div>
-        ))}
+        <StatTile label="Orders" value={orders.length} icon={<Package className="h-4 w-4" />} hint={orders.length ? `${progress}% done` : undefined} />
+        <StatTile label="Delivered" value={delivered.length} icon={<CircleCheck className="h-4 w-4" />} tone="success" />
+        <StatTile label="Failed" value={failed.length} icon={<CircleX className="h-4 w-4" />} tone="danger" />
+        <StatTile label="To collect" value={formatRand(toCollect)} icon={<Banknote className="h-4 w-4" />} tone="amber" />
       </dl>
 
-      {orders.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-line bg-white p-10 text-center">
-          <p className="font-semibold">No orders for this day yet</p>
-          <p className="mt-1 text-sm text-kerb">
-            {drivers.length === 0
-              ? "Start by adding your drivers, then create your first order."
-              : "Create an order to get started."}
-          </p>
-          <div className="mt-4 flex justify-center gap-2">
-            {drivers.length === 0 ? (
-              <Link
-                href="/dashboard/drivers"
-                className="rounded-lg border border-line px-4 py-2 text-sm font-semibold hover:bg-chalk"
-              >
-                Add drivers
-              </Link>
-            ) : null}
-            <Link
-              href="/dashboard/orders/new"
-              className="rounded-lg bg-hivis px-4 py-2 text-sm font-semibold text-ink hover:bg-hivis-dark"
-            >
-              New order
-            </Link>
-          </div>
+      {orders.length ? (
+        <div className="h-2 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="Deliveries completed">
+          <div className="h-full rounded-full bg-depot transition-all" style={{ width: `${progress}%` }} />
         </div>
+      ) : null}
+
+      {orders.length === 0 ? (
+        <EmptyState
+          icon={<Package className="h-6 w-6" />}
+          title="No orders for this day yet"
+          description={
+            drivers.length === 0
+              ? "Start by adding your drivers, then create your first order."
+              : "Create an order and assign it to a driver to get started."
+          }
+          actions={
+            <>
+              {drivers.length === 0 ? (
+                <Link href="/dashboard/drivers" className={buttonClasses("secondary", "md")}>
+                  <Truck className="h-4 w-4" aria-hidden="true" /> Add drivers
+                </Link>
+              ) : null}
+              <Link href="/dashboard/orders/new" className={buttonClasses("primary", "md")}>
+                <Plus className="h-4 w-4" aria-hidden="true" /> New order
+              </Link>
+            </>
+          }
+        />
       ) : (
         <div className="grid gap-6 lg:grid-cols-3">
           {groups
             .filter((g) => g.key === "unassigned" || g.orders.length > 0 || drivers.length <= 6)
             .map((g) => (
               <section key={g.key} className="space-y-3">
-                <header className="flex items-baseline justify-between">
-                  <h2 className="font-semibold">
-                    {g.title}{" "}
-                    <span className="text-sm font-normal text-kerb">({g.orders.length})</span>
+                <header className="flex items-center justify-between gap-2">
+                  <h2 className="flex items-center gap-2 text-base font-bold">
+                    {g.key === "unassigned" ? (
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-hivis-soft text-hivis-ink" aria-hidden="true">
+                        <Inbox className="h-4 w-4" />
+                      </span>
+                    ) : (
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink font-display text-xs font-bold text-chalk" aria-hidden="true">
+                        {g.title.slice(0, 1).toUpperCase()}
+                      </span>
+                    )}
+                    {g.title}
+                    <span className="rounded-full bg-line px-2 py-0.5 text-xs font-semibold text-kerb">{g.orders.length}</span>
                   </h2>
-                  {g.subtitle ? <span className="text-xs text-kerb">{g.subtitle}</span> : null}
+                  {g.subtitle ? <span className="truncate text-xs text-kerb">{g.subtitle}</span> : null}
                 </header>
                 {g.orders.length === 0 ? (
-                  <p className="rounded-lg border border-dashed border-line p-4 text-sm text-kerb">
-                    No orders
+                  <p className="rounded-[20px] border border-dashed border-line p-4 text-center text-sm text-kerb">
+                    {g.key === "unassigned" ? "Everything is assigned" : "No orders"}
                   </p>
                 ) : (
                   g.orders.map((o) => <OrderCard key={o.id} order={o} drivers={drivers} />)
@@ -199,7 +215,7 @@ async function Board({ searchParams }: { searchParams: PageProps<"/dashboard">["
 
 export default function DispatchPage({ searchParams }: PageProps<"/dashboard">) {
   return (
-    <Suspense fallback={<p className="text-sm text-kerb">Loading orders…</p>}>
+    <Suspense fallback={<DispatchSkeleton />}>
       <Board searchParams={searchParams} />
     </Suspense>
   );

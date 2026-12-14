@@ -1,13 +1,15 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
-import { Button, Field, FormMessage, Input } from "@/components/ui";
+import { Field, FormMessage, Input, SubmitButton } from "@/components/ui";
+import { useActionToast } from "@/components/use-action-toast";
 import { addDriver, type FormState } from "../actions";
 
 export function DriverForm() {
-  const [state, action, pending] = useActionState<FormState, FormData>(addDriver, {});
+  const [state, action] = useActionState<FormState, FormData>(addDriver, {});
   const formRef = useRef<HTMLFormElement>(null);
 
+  useActionToast(state);
   useEffect(() => {
     if (state.ok) formRef.current?.reset();
   }, [state]);
@@ -24,14 +26,9 @@ export function DriverForm() {
         <Input id="vehicle" name="vehicle" />
       </Field>
       <FormMessage message={state.error} />
-      {state.ok ? (
-        <p role="status" className="rounded-lg bg-depot-soft px-3 py-2 text-sm text-depot-dark">
-          {state.ok}
-        </p>
-      ) : null}
-      <Button type="submit" disabled={pending} className="w-full">
-        {pending ? "Adding…" : "Add driver"}
-      </Button>
+      <SubmitButton className="w-full" pendingText="Adding…">
+        Add driver
+      </SubmitButton>
     </form>
   );
 }

@@ -1,12 +1,15 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
+import { useFormStatus } from "react-dom";
 import { Button, Field, FormMessage, Input, Select, Textarea } from "@/components/ui";
+import { useActionToast } from "@/components/use-action-toast";
 import { PAYMENT_TYPES, type Driver } from "@/lib/types";
 import { createOrder, type FormState } from "../../actions";
 
 export function OrderForm({ drivers, today }: { drivers: Driver[]; today: string }) {
-  const [state, action, pending] = useActionState<FormState, FormData>(createOrder, {});
+  const [state, action] = useActionState<FormState, FormData>(createOrder, {});
+  useActionToast(state);
   const formRef = useRef<HTMLFormElement>(null);
 
   // After "Save and add another", clear the customer and item fields.
@@ -101,20 +104,32 @@ export function OrderForm({ drivers, today }: { drivers: Driver[]; today: string
       </fieldset>
 
       <FormMessage message={state.error} />
-      {state.ok ? (
-        <p role="status" className="rounded-lg bg-depot-soft px-3 py-2 text-sm text-depot-dark">
-          {state.ok}
-        </p>
-      ) : null}
 
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <Button type="submit" name="next" value="done" disabled={pending}>
-          {pending ? "Saving…" : "Save order"}
-        </Button>
-        <Button type="submit" name="next" value="another" variant="secondary" disabled={pending}>
-          Save and add another
-        </Button>
-      </div>
+      <SaveButtons />
     </form>
+  );
+}
+
+/** Two submit buttons; the one that was tapped shows the spinner. */
+function SaveButtons() {
+  const { pending, data } = useFormStatus();
+  const which = data?.get("next");
+  return (
+    <div className="flex flex-col gap-2 border-t border-line pt-5 sm:flex-row">
+      <Button type="submit" name="next" value="done" loading={pending && which === "done"} loadingText="Saving…" disabled={pending}>
+        Save order
+      </Button>
+      <Button
+        type="submit"
+        name="next"
+        value="another"
+        variant="secondary"
+        loading={pending && which === "another"}
+        loadingText="Saving…"
+        disabled={pending}
+      >
+        Save and add another
+      </Button>
+    </div>
   );
 }
