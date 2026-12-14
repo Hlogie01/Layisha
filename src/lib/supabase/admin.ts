@@ -9,7 +9,7 @@ import { supabaseEnv } from "./env";
  */
 export function createAdminClient() {
   const { url } = supabaseEnv();
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
   if (!serviceKey) {
     throw new Error(
       "Missing SUPABASE_SERVICE_ROLE_KEY. Add it to .env.local (Supabase > Project Settings > API > service_role). Never expose it to the browser.",
