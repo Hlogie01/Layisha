@@ -208,5 +208,24 @@ select pg_temp.check(dispatch_broadcast(:'a', 'Depot closes at 4pm') =
   (select count(*) from drivers where company_id = :'a' and active), 'Broadcast reaches every active driver');
 select pg_temp.check(dispatch_chat_topic(:'a') like 'co-%', 'Dispatcher gets their live topic');
 reset role;
+
+-- ---------------------------------------------------------- locations ----
+reset role;
+set role anon;
+select pg_temp.check(driver_report_location('chat-driver-secret-dddddddddddddddddddd', -26.0, 28.2, 15), 'Driver can share their location');
+select pg_temp.check(not driver_report_location('chat-driver-secret-dddddddddddddddddddd', 51.5, -0.1), 'Location outside Southern Africa ignored');
+select pg_temp.check(not driver_report_location('wrong-secret-wrong-secret-wrong-secret', -26.0, 28.2), 'Wrong driver link cannot share a location');
+select pg_temp.expect_error('select count(*) from driver_locations', 'Anonymous users cannot read driver locations');
+reset role;
+set role authenticated;
+set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
+select pg_temp.check((select count(*) from driver_locations) = 1, 'Dispatcher sees their driver on the map');
+set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';
+select pg_temp.check((select count(*) from driver_locations) = 0, 'Other companies cannot see your drivers');
+select pg_temp.expect_error(format('insert into driver_locations(driver_id, company_id, lat, lng) values (%L, %L, -26, 28)', :'d', :'a'),
+  'Nobody can write locations directly');
+reset role;
+update drivers set active = false where id = :'d';
+select pg_temp.check((select count(*) from driver_locations where driver_id = :'d') = 0, 'Deactivating a driver removes their location');
 \echo
 \echo All security tests passed.

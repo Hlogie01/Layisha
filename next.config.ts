@@ -16,7 +16,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${supabaseOrigin}`.trim(),
+  `img-src 'self' data: blob: https://tile.openstreetmap.org ${supabaseOrigin}`.trim(),
   "font-src 'self'",
   `connect-src 'self' ${supabaseOrigin} ${supabaseRealtime}${isDev ? " ws:" : ""}`.trim(),
   "worker-src 'self'",
