@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { ArrowLeft } from "lucide-react";
 import { Card, Logo } from "@/components/ui";
 import { requireVendorAccess } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
@@ -91,6 +92,20 @@ async function VendorHome() {
   );
 }
 
+/** Delivery companies reach this page from the dashboard sidebar, so give them a way back. */
+async function BackToDispatch() {
+  const { company } = await requireVendorAccess();
+  if (!company.is_logistics) return null;
+  return (
+    <Link
+      href="/dashboard"
+      className="mb-4 inline-flex h-11 items-center gap-1.5 rounded-xl border border-line bg-white px-3 text-sm font-semibold text-ink transition hover:border-kerb/40"
+    >
+      <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Dispatch
+    </Link>
+  );
+}
+
 async function CompanyName() {
   const { company } = await requireVendorAccess();
   return <span className="truncate text-sm text-kerb">{company.name}</span>;
@@ -113,6 +128,9 @@ export default function VendorPage() {
         </div>
       </header>
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
+        <Suspense fallback={null}>
+          <BackToDispatch />
+        </Suspense>
         <Suspense fallback={<p className="text-sm text-kerb">Loading…</p>}>
           <VendorHome />
         </Suspense>

@@ -4,6 +4,7 @@ import { Bell } from "lucide-react";
 import { LogoMark, Skeleton } from "@/components/ui";
 import { requireLogistics } from "@/lib/dal";
 import { signOut } from "../login/actions";
+import { DashboardBack } from "@/components/back-link";
 import { CommandSearch } from "./command-search";
 import { Sidebar } from "./sidebar";
 
@@ -38,6 +39,9 @@ export default function DashboardLayout({ children }: LayoutProps<"/dashboard">)
       <div className="flex flex-1 flex-col lg:pl-[248px]">
         <header className="sticky top-0 z-20 border-b border-line/70 bg-chalk/85 backdrop-blur">
           <div className="mx-auto flex w-full max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
+            <Suspense fallback={null}>
+              <DashboardBack />
+            </Suspense>
             <div className="min-w-0 flex-1 sm:flex-none">
               <CommandSearch />
             </div>
