@@ -139,3 +139,24 @@ html {
   box-shadow: 0 8px 20px -10px rgb(0 0 0 / 0.35);
   font-size: 12px;
 }
+.stop-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: #ffb020;
+  border: 3px solid #14181f;
+  box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.5);
+}
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 60; }
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-line, .driver-ping { animation: none !important; }
+}
