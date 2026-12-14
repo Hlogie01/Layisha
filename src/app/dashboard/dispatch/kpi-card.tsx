@@ -29,12 +29,12 @@ export function KpiCard({
   return (
     <div className="lift enter rounded-[20px] border border-line bg-white p-4 sm:p-5" style={{ ["--d" as string]: `${delay}ms` }}>
       <div className="flex items-center justify-between gap-2">
-        <dt className="text-sm font-semibold text-kerb">{label}</dt>
-        {note ? <span className={cx("truncate text-xs font-semibold", t.text)}>{note}</span> : null}
+        <dt className="truncate text-sm font-semibold text-kerb">{label}</dt>
+        {note ? <span className={cx("hidden truncate text-xs font-semibold sm:inline", t.text)}>{note}</span> : null}
       </div>
       <div className="mt-3 flex items-end justify-between gap-3">
-        <dd className="font-display text-[28px] font-bold leading-none tracking-tight sm:text-[32px]">{value}</dd>
-        <span className="flex h-9 w-20 shrink-0 items-end gap-[3px] sm:w-24" aria-hidden="true">
+        <dd className="font-display text-[24px] font-bold leading-none tracking-tight sm:text-[32px]">{value}</dd>
+        <span className="flex h-8 w-12 shrink-0 items-end gap-[2px] sm:h-9 sm:w-24 sm:gap-[3px]" aria-hidden="true">
           {series.map((v, i) => (
             <span
               key={i}
@@ -48,6 +48,7 @@ export function KpiCard({
           ))}
         </span>
       </div>
+      {note ? <p className={cx("mt-2 truncate text-xs font-semibold sm:hidden", t.text)}>{note}</p> : null}
     </div>
   );
 }

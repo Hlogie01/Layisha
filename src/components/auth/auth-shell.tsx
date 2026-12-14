@@ -24,6 +24,7 @@ function BrandMap() {
         <path d="M380 -20 C 360 120, 450 210, 430 330 S 520 560, 620 600" />
         <path d="M-20 210 C 140 230, 260 160, 400 200" />
       </g>
+      <g transform="translate(0 -170)">
       {/* routes */}
       <g fill="none" strokeWidth="4" strokeLinecap="round" strokeDasharray="10 12">
         <path className="route-line" d="M150 560 C 200 500, 230 460, 300 430 S 400 330, 450 300" stroke="#FFB020" />
@@ -53,6 +54,7 @@ function BrandMap() {
         <circle r="13" fill="#14181F" stroke="#FFB020" strokeWidth="3" />
         <text y="4.5" textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff">S</text>
       </g>
+      </g>
     </svg>
   );
 }
@@ -64,6 +66,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
     <main className="grid min-h-dvh flex-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
       <aside className="relative hidden overflow-hidden bg-ink text-chalk lg:flex lg:flex-col lg:justify-between lg:p-10">
         <BrandMap />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink via-ink/85 to-transparent" aria-hidden="true" />
         <Link href="/" className="relative z-10 w-fit">
           <Logo inverted />
         </Link>

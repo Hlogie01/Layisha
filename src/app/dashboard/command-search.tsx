@@ -57,7 +57,7 @@ export function CommandSearch() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex w-full items-center gap-2 rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-kerb transition hover:border-kerb/40 sm:w-72"
+        className="flex w-full items-center gap-2 whitespace-nowrap rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-kerb transition hover:border-kerb/40 sm:w-80"
       >
         <Search className="h-4 w-4" aria-hidden="true" />
         Search orders, customers…
