@@ -1,24 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Card, Logo } from "@/components/ui";
+import { AuthShell } from "@/components/auth/auth-shell";
 import { AuthForm } from "./auth-form";
 
 export const metadata: Metadata = { title: "Log in" };
 
 export default function LoginPage() {
   return (
-    <main className="flex flex-1 items-center justify-center px-4 py-12">
-      <div className="w-full max-w-sm space-y-6">
-        <div className="text-center">
-          <Link href="/">
-            <Logo size="lg" />
-          </Link>
-          <p className="mt-2 text-sm text-kerb">Run your deliveries in one place.</p>
-        </div>
-        <Card>
-          <AuthForm />
-        </Card>
-      </div>
-    </main>
+    <AuthShell title="Welcome to Layisha" subtitle="Log in to run today's deliveries, or create a free account.">
+      <AuthForm />
+    </AuthShell>
   );
 }

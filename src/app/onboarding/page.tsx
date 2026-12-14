@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import { Card, Logo } from "@/components/ui";
+import { AuthShell } from "@/components/auth/auth-shell";
+import { FormSkeleton } from "@/components/skeletons";
 import { getMembership, homeFor } from "@/lib/dal";
 import { CompanyForm } from "./company-form";
 
@@ -15,21 +16,10 @@ async function OnboardingGate() {
 
 export default function OnboardingPage() {
   return (
-    <main className="flex flex-1 items-center justify-center px-4 py-12">
-      <div className="w-full max-w-sm space-y-6">
-        <div className="text-center">
-          <Logo size="lg" />
-          <h1 className="mt-3 text-lg font-semibold">Set up your account</h1>
-          <p className="mt-1 text-sm text-kerb">
-            Tell us a bit about you so we can set up the right tools.
-          </p>
-        </div>
-        <Card>
-          <Suspense fallback={<p className="text-sm text-kerb">Loading…</p>}>
-            <OnboardingGate />
-          </Suspense>
-        </Card>
-      </div>
-    </main>
+    <AuthShell title="Set up your account" subtitle="Tell us a bit about your business so we can set up the right tools.">
+      <Suspense fallback={<FormSkeleton />}>
+        <OnboardingGate />
+      </Suspense>
+    </AuthShell>
   );
 }
