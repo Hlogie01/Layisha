@@ -1,0 +1,3 @@
+# Minimal Supabase CLI config so GitHub Actions can link to the hosted project
+# and apply supabase/migrations with `supabase db push`.
+project_id = "layisha"

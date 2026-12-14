@@ -90,6 +90,16 @@ Dispatchers and drivers chat in real time: **Chat** in the dashboard menu, and t
 
 Push notifications when the app is closed will come with the Android and iPhone apps.
 
+## CI/CD
+
+- **Checks (GitHub Actions, `.github/workflows/ci.yml`):** on every pull request and every merge to `main`: lint, type check, production build, and every database migration plus the 52 security tests on a fresh Postgres. Don't merge a PR with a red cross.
+- **Database deploys (Supabase GitHub integration):** when `main` changes, Supabase applies any new files in `supabase/migrations/`. Set up in Supabase under **Project Settings → Integrations → GitHub**: Supabase directory `.` (the repo root), production branch `main`, **Deploy to production** on.
+- **App deploys (Vercel GitHub integration):** every merge to `main` goes live; every PR gets a preview link.
+
+**Adding a database change later:** add a new file to `supabase/migrations/` with the next number (e.g. `0007_something.sql`). Never edit a migration that has already been applied, and don't also run it by hand in the SQL Editor.
+
+Run the same checks on your computer: `npm run lint`, `npm run typecheck`, `npm run build`, and `npm run test:db` (needs a local Postgres).
+
 ## Security
 
 - **Each company's data is walled off** with Postgres row-level security. Vehicle-only accounts can't reach delivery data.
@@ -113,7 +123,7 @@ PGHOST=localhost PGUSER=postgres supabase/tests/run-local.sh
 - [ ] Supabase: **Authentication → Email**: turn **Confirm email** back ON
 - [ ] Supabase: Authentication → Passwords: minimum length 8+, and turn on leaked-password protection if your plan offers it
 - [ ] Set `SUPABASE_SERVICE_ROLE_KEY` and `NEXT_PUBLIC_APP_URL` in the hosting environment (never in browser code)
-- [ ] Run all 6 migrations in order
+- [ ] Supabase GitHub integration: **Deploy to production** on for `main` (see CI/CD)
 - [ ] Complete `/privacy` (company details, Information Officer, data region, retention) and have it reviewed
 - [ ] Register your Information Officer with the Information Regulator
 - [ ] Check which region Supabase stores data in, and POPIA's rules on cross-border transfers
