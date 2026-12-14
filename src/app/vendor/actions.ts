@@ -30,7 +30,8 @@ function parseProfile(formData: FormData) {
 /** A delivery company that also wants to rent out vehicles. */
 export async function enableVendor(_prev: VendorState, formData: FormData): Promise<VendorState> {
   const { company, role } = await requireVendorAccess();
-  if (company.is_vendor) redirect("/vendor");
+  const home = company.is_logistics ? "/dashboard/vehicles" : "/vendor";
+  if (company.is_vendor) redirect(home);
   if (role !== "owner") return { error: "Only the account owner can switch this on." };
 
   const parsed = parseProfile(formData);
@@ -48,7 +49,8 @@ export async function enableVendor(_prev: VendorState, formData: FormData): Prom
   });
   if (profileError) return { error: userMessage(profileError, "Something went wrong. Please try again.") };
 
-  redirect("/vendor");
+  await setFlash("Vehicle rental switched on");
+  redirect(home);
 }
 
 export async function updateVendorProfile(_prev: VendorState, formData: FormData): Promise<VendorState> {

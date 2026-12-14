@@ -22,7 +22,7 @@ const links: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/dashboard/drivers", label: "Drivers", icon: Truck },
   { href: "/dashboard/customers", label: "Customers", icon: Users },
   { href: "/dashboard/activity", label: "Activity", icon: Activity },
-  { href: "/vendor", label: "Vehicles", icon: CarFront },
+  { href: "/dashboard/vehicles", label: "Vehicles", icon: CarFront },
 ];
 
 function NavIcon({ icon: Icon }: { icon: LucideIcon }) {

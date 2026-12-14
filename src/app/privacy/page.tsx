@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BackButton } from "@/components/back-link";
 import { Logo } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Privacy notice" };
@@ -11,9 +12,12 @@ export const metadata: Metadata = { title: "Privacy notice" };
 export default function PrivacyPage() {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
-      <Link href="/">
-        <Logo />
-      </Link>
+      <div className="flex items-center justify-between gap-3">
+        <Link href="/">
+          <Logo />
+        </Link>
+        <BackButton fallback="/" />
+      </div>
       <article className="mt-8 space-y-6 text-[15px] leading-relaxed">
         <header className="space-y-2">
           <h1 className="text-3xl font-bold">Privacy notice</h1>
