@@ -90,6 +90,28 @@ Dispatchers and drivers chat in real time: **Chat** in the dashboard menu, and t
 
 Push notifications when the app is closed will come with the Android and iPhone apps.
 
+## CI/CD (GitHub Actions)
+
+`.github/workflows/ci.yml` runs automatically:
+
+- **Every pull request:** lint, type check, production build, and every database migration plus the 52 security tests on a fresh Postgres. A red cross on the PR means something broke; don't merge until it's green.
+- **Every merge to `main`:** the same checks, then **new database migrations are applied to Supabase** with `supabase db push`. Only migrations that haven't run yet are applied.
+- **The app** is deployed by Vercel's GitHub integration: every merge to `main` goes live, and every PR gets a preview link.
+
+**One-time setup:** in GitHub, open **Settings → Secrets and variables → Actions → New repository secret** and add:
+
+| Secret | Where to find it |
+|---|---|
+| `SUPABASE_ACCESS_TOKEN` | supabase.com → your account → **Access Tokens** → Generate new token |
+| `SUPABASE_DB_PASSWORD` | The database password you chose when creating the project (reset it under **Database → Settings** if needed) |
+| `SUPABASE_PROJECT_ID` | The project reference in your dashboard URL: `supabase.com/dashboard/project/<this part>` |
+
+Without these secrets the checks still run; only the database deploy step is skipped (with a warning).
+
+**Adding a database change later:** add a new file to `supabase/migrations/` with the next number (e.g. `0007_something.sql`). Never edit a migration that has already been applied.
+
+Run the same checks on your computer: `npm run lint`, `npm run typecheck`, `npm run build`, and `npm run test:db` (needs a local Postgres).
+
 ## Security
 
 - **Each company's data is walled off** with Postgres row-level security. Vehicle-only accounts can't reach delivery data.
@@ -113,7 +135,7 @@ PGHOST=localhost PGUSER=postgres supabase/tests/run-local.sh
 - [ ] Supabase: **Authentication → Email**: turn **Confirm email** back ON
 - [ ] Supabase: Authentication → Passwords: minimum length 8+, and turn on leaked-password protection if your plan offers it
 - [ ] Set `SUPABASE_SERVICE_ROLE_KEY` and `NEXT_PUBLIC_APP_URL` in the hosting environment (never in browser code)
-- [ ] Run all 6 migrations in order
+- [ ] Add the 3 Supabase secrets to GitHub so migrations deploy automatically (see CI/CD)
 - [ ] Complete `/privacy` (company details, Information Officer, data region, retention) and have it reviewed
 - [ ] Register your Information Officer with the Information Regulator
 - [ ] Check which region Supabase stores data in, and POPIA's rules on cross-border transfers
