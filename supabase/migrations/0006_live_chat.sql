@@ -1,3 +1,6 @@
+-- Supabase keeps pgcrypto (digest, gen_random_bytes) in the "extensions" schema.
+set search_path = public, extensions;
+
 -- Layisha: live chat between dispatchers and drivers
 --
 -- One conversation per driver (dispatch <-> driver). A message can be tied to an

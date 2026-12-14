@@ -1,3 +1,6 @@
+-- Supabase keeps pgcrypto (digest, gen_random_bytes) in the "extensions" schema.
+set search_path = public, extensions;
+
 -- Layisha: security hardening
 --  1. Delivery PIN: locks after 5 wrong tries (stops guessing all 10,000 PINs)
 --  2. Driver links must be opened within 48 hours of being sent
